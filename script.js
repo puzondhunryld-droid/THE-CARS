@@ -28,24 +28,49 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-const signupForm = document.getElementById("signupForm");
-const nameField = document.getElementById("nameField");
-const confirmField = document.getElementById("confirmField");
-const passwordInput = document.getElementById("password");
-const confirmInput = document.getElementById("confirmPassword");
-const submitBtn = document.getElementById("submitBtn");
-const googleBtn = document.getElementById("googleBtn");
-const message = document.getElementById("message");
-const switchMode = document.getElementById("switchMode");
+const HOME_URL = "https://sites.google.com/view/dhunryld-puzon/home";
+
+const $ = id => document.getElementById(id);
+
+const form = $("signupForm");
+const fullName = $("fullName");
+const email = $("email");
+const password = $("password");
+const confirmPassword = $("confirmPassword");
+const nameField = $("nameField");
+const confirmField = $("confirmField");
+const submitBtn = $("submitBtn");
+const googleBtn = $("googleBtn");
+const switchMode = $("switchMode");
+const message = $("message");
 
 let isSignup = true;
 let isLoading = false;
 
-const HOME_URL = new URL("./index.html", window.location.href).href;
-
 function showMessage(text, type = "error") {
   message.textContent = text;
   message.className = `message ${type}`;
+}
+
+function clearMessage() {
+  message.textContent = "";
+  message.className = "message";
+}
+
+function setLoading(loading) {
+  isLoading = loading;
+
+  submitBtn.disabled = loading;
+  googleBtn.disabled = loading;
+  switchMode.disabled = loading;
+
+  submitBtn.textContent = loading
+    ? "PLEASE WAIT..."
+    : isSignup ? "CREATE ACCOUNT ↗" : "SIGN IN ↗";
+
+  googleBtn.textContent = loading
+    ? "CONNECTING..."
+    : "CONTINUE WITH GOOGLE";
 }
 
 function redirectHome() {
@@ -55,7 +80,7 @@ function redirectHome() {
 // Password visibility
 document.querySelectorAll(".show-password").forEach(button => {
   button.addEventListener("click", () => {
-    const input = document.getElementById(button.dataset.target);
+    const input = $(button.dataset.target);
     const visible = input.type === "text";
 
     input.type = visible ? "password" : "text";
@@ -63,8 +88,8 @@ document.querySelectorAll(".show-password").forEach(button => {
   });
 });
 
-// Switch signup/signin
-function updateMode() {
+// Switch between signup and signin
+switchMode.addEventListener("click", () => {
   if (isLoading) return;
 
   isSignup = !isSignup;
@@ -72,190 +97,158 @@ function updateMode() {
   nameField.hidden = !isSignup;
   confirmField.hidden = !isSignup;
 
-  document.getElementById("formLabel").textContent =
-    isSignup ? "JOIN THE LEGACY" : "WELCOME BACK";
+  $("formLabel").textContent = isSignup
+    ? "JOIN THE LEGACY"
+    : "WELCOME BACK";
 
-  document.getElementById("formTitle").innerHTML =
-    isSignup
-      ? 'CREATE YOUR<br><span>ACCOUNT.</span>'
-      : 'WELCOME<br><span>BACK.</span>';
+  $("formTitle").innerHTML = isSignup
+    ? 'CREATE YOUR<br><span>ACCOUNT.</span>'
+    : 'WELCOME<br><span>BACK.</span>';
 
-  document.getElementById("formIntro").textContent =
-    isSignup
-      ? "Become part of the culture. Your journey starts here."
-      : "Sign in and continue your Street Legacy journey.";
+  $("formIntro").textContent = isSignup
+    ? "Become part of the culture. Your journey starts here."
+    : "Sign in and continue your Street Legacy journey.";
 
-  submitBtn.textContent =
-    isSignup ? "CREATE ACCOUNT ↗" : "SIGN IN ↗";
+  $("switchText").textContent = isSignup
+    ? "Already have an account?"
+    : "New to Street Legacy?";
 
-  document.getElementById("switchText").textContent =
-    isSignup ? "Already have an account?" : "New to Street Legacy?";
+  switchMode.textContent = isSignup
+    ? "SIGN IN"
+    : "CREATE ACCOUNT";
 
-  switchMode.textContent =
-    isSignup ? "SIGN IN" : "CREATE ACCOUNT";
+  fullName.required = isSignup;
+  confirmPassword.required = isSignup;
 
-  document.getElementById("fullName").required = isSignup;
-  confirmInput.required = isSignup;
+  password.autocomplete = isSignup
+    ? "new-password"
+    : "current-password";
 
-  passwordInput.autocomplete =
-    isSignup ? "new-password" : "current-password";
+  confirmPassword.value = "";
+  clearMessage();
 
-  confirmInput.value = "";
-  showMessage("");
-}
+  submitBtn.textContent = isSignup
+    ? "CREATE ACCOUNT ↗"
+    : "SIGN IN ↗";
+});
 
-switchMode.addEventListener("click", updateMode);
-
-// Friendly Firebase errors
+// Friendly Firebase error messages
 function getErrorMessage(error) {
   const errors = {
     "auth/email-already-in-use":
       "This email already has an account. Please sign in instead.",
-
     "auth/invalid-email":
       "Please enter a valid email address.",
-
     "auth/weak-password":
       "Your password must be at least 6 characters.",
-
     "auth/invalid-credential":
       "Incorrect email or password. Please try again.",
-
     "auth/user-not-found":
       "No account was found with this email.",
-
     "auth/wrong-password":
       "Incorrect password. Please try again.",
-
     "auth/network-request-failed":
-      "Network error. Please check your internet connection.",
-
+      "Network error. Please check your connection.",
     "auth/popup-closed-by-user":
       "Google sign-in was cancelled.",
-
     "auth/popup-blocked":
       "Your browser blocked the Google sign-in popup.",
-
     "auth/unauthorized-domain":
       "This website domain is not authorized in Firebase.",
-
     "auth/operation-not-allowed":
-      "This sign-in method is not enabled in Firebase."
+      "This sign-in method is not enabled in Firebase.",
+    "auth/account-exists-with-different-credential":
+      "This email already uses another sign-in method. Please use that method."
   };
 
   return errors[error.code] || "Something went wrong. Please try again.";
 }
 
 // Email signup and signin
-signupForm.addEventListener("submit", async event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
 
   if (isLoading) return;
 
-  const name = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = passwordInput.value;
-  const confirmPassword = confirmInput.value;
+  const name = fullName.value.trim();
+  const userEmail = email.value.trim();
+  const userPassword = password.value;
+
+  clearMessage();
 
   if (isSignup && !name) {
     showMessage("Please enter your full name.");
     return;
   }
 
-  if (password.length < 6) {
+  if (userPassword.length < 6) {
     showMessage("Password must be at least 6 characters.");
     return;
   }
 
-  if (isSignup && password !== confirmPassword) {
+  if (isSignup && userPassword !== confirmPassword.value) {
     showMessage("Your passwords do not match.");
     return;
   }
 
-  isLoading = true;
-  submitBtn.disabled = true;
-  switchMode.disabled = true;
-  googleBtn.disabled = true;
-  submitBtn.textContent = "PLEASE WAIT...";
+  setLoading(true);
 
   try {
     if (isSignup) {
       const credential = await createUserWithEmailAndPassword(
         auth,
-        email,
-        password
+        userEmail,
+        userPassword
       );
 
       await updateProfile(credential.user, {
         displayName: name
       });
 
-      showMessage(
-        "Account created successfully! Welcome to Street Legacy.",
-        "success"
-      );
-
+      showMessage("Account created successfully! Redirecting...", "success");
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
-
-      showMessage(
-        "Welcome back! Redirecting...",
-        "success"
+      await signInWithEmailAndPassword(
+        auth,
+        userEmail,
+        userPassword
       );
+
+      showMessage("Welcome back! Redirecting...", "success");
     }
 
     setTimeout(redirectHome, 900);
 
   } catch (error) {
+    console.error("Email authentication error:", error);
     showMessage(getErrorMessage(error));
-
-    isLoading = false;
-    submitBtn.disabled = false;
-    switchMode.disabled = false;
-    googleBtn.disabled = false;
-
-    submitBtn.textContent =
-      isSignup ? "CREATE ACCOUNT ↗" : "SIGN IN ↗";
+    setLoading(false);
   }
 });
 
-// Google authentication
+// Google sign up and sign in
 googleBtn.addEventListener("click", async () => {
   if (isLoading) return;
 
-  isLoading = true;
-  googleBtn.disabled = true;
-  submitBtn.disabled = true;
-  switchMode.disabled = true;
-
-  googleBtn.textContent = "CONNECTING...";
+  clearMessage();
+  setLoading(true);
 
   try {
-    await signInWithPopup(auth, googleProvider);
+    const result = await signInWithPopup(auth, googleProvider);
+
+    const isNewUser = result._tokenResponse?.isNewUser;
 
     showMessage(
-      "Google sign-in successful! Welcome to Street Legacy.",
+      isNewUser
+        ? "Your Google account has been created! Redirecting..."
+        : "Google sign-in successful! Redirecting...",
       "success"
     );
 
     setTimeout(redirectHome, 900);
 
   } catch (error) {
+    console.error("Google authentication error:", error);
     showMessage(getErrorMessage(error));
-
-    isLoading = false;
-    googleBtn.disabled = false;
-    submitBtn.disabled = false;
-    switchMode.disabled = false;
-
-    googleBtn.innerHTML = `
-      <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.98 46.98 31.9 46.98 24.55z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      CONTINUE WITH GOOGLE
-    `;
+    setLoading(false);
   }
 });
