@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>Join Street Legacy | Sign Up</title>
+<meta name="description" content="Join Street Legacy — Built for the streets.">
+<title>Street Legacy | Join the Culture</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +20,7 @@
   --red:#d52b32;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
   min-height:100vh;
@@ -32,14 +29,8 @@ body {
   font-family:'DM Sans',sans-serif;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
-
-button,input {
-  font:inherit;
-}
+button,input { font:inherit; }
+a { color:inherit; text-decoration:none; }
 
 .page {
   min-height:100vh;
@@ -51,28 +42,14 @@ button,input {
   min-height:100vh;
   position:relative;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.1)),
-    linear-gradient(0deg,rgba(0,0,0,.85),transparent 70%),
-    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=90")
-    center/cover;
+    linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.1)),
+    linear-gradient(0deg,rgba(0,0,0,.9),transparent 75%),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=90") center/cover;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   padding:42px 8%;
   overflow:hidden;
-}
-
-.visual::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,transparent,rgba(0,0,0,.35));
-  pointer-events:none;
-}
-
-.visual>* {
-  position:relative;
-  z-index:1;
 }
 
 .logo {
@@ -96,7 +73,7 @@ button,input {
 
 .visual-copy {
   max-width:510px;
-  animation:rise .9s ease both;
+  animation:rise .8s ease both;
 }
 
 .visual-copy .label {
@@ -141,7 +118,7 @@ button,input {
 .form-container {
   width:100%;
   max-width:430px;
-  animation:rise .9s ease both;
+  animation:rise .8s ease both;
 }
 
 .back {
@@ -149,13 +126,11 @@ button,input {
   color:#999;
   font-size:10px;
   letter-spacing:1px;
-  margin-bottom:45px;
+  margin-bottom:38px;
   transition:.3s;
 }
 
-.back:hover {
-  color:var(--red);
-}
+.back:hover { color:var(--red); }
 
 .form-label {
   color:var(--red);
@@ -181,9 +156,8 @@ button,input {
   margin-bottom:30px;
 }
 
-.field {
-  margin-bottom:17px;
-}
+.field { margin-bottom:17px; }
+.field[hidden] { display:none; }
 
 .field label {
   display:block;
@@ -206,21 +180,11 @@ button,input {
   transition:border .3s;
 }
 
-.field input:focus {
-  border-color:var(--red);
-}
+.field input:focus { border-color:var(--red); }
+.field input::placeholder { color:#666; }
 
-.field input::placeholder {
-  color:#666;
-}
-
-.password-wrap {
-  position:relative;
-}
-
-.password-wrap input {
-  padding-right:65px;
-}
+.password-wrap { position:relative; }
+.password-wrap input { padding-right:65px; }
 
 .show-password {
   position:absolute;
@@ -264,7 +228,7 @@ button,input {
   gap:15px;
   color:#777;
   font-size:9px;
-  margin:25px 0;
+  margin:23px 0;
 }
 
 .divider::before,.divider::after {
@@ -285,18 +249,15 @@ button,input {
   background:transparent;
   border:1px solid #333;
   font-size:10px;
+  font-weight:600;
+  letter-spacing:1px;
   cursor:pointer;
   transition:.3s;
 }
 
-.google-btn:hover {
-  border-color:var(--red);
-}
+.google-btn:hover { border-color:var(--red); }
 
-.google-icon {
-  width:17px;
-  height:17px;
-}
+.google-icon { width:17px; height:17px; }
 
 .login-text {
   text-align:center;
@@ -311,6 +272,7 @@ button,input {
   color:var(--red);
   font-weight:700;
   cursor:pointer;
+  margin-left:5px;
 }
 
 .message {
@@ -336,7 +298,7 @@ button,input {
 }
 
 .legal {
-  margin-top:27px;
+  margin-top:25px;
   text-align:center;
   color:#666;
   font-size:9px;
@@ -344,24 +306,24 @@ button,input {
 }
 
 @keyframes rise {
-  from {opacity:0;transform:translateY(25px);}
-  to {opacity:1;transform:translateY(0);}
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
 @media(max-width:850px) {
-  .page {grid-template-columns:1fr;}
-  .visual {min-height:300px;padding:25px 7%;}
-  .visual-copy {margin-top:65px;}
-  .visual-copy h1 {font-size:66px;}
-  .visual-footer {margin-top:35px;}
-  .form-side {min-height:auto;padding:55px 7%;}
-  .back {margin-bottom:30px;}
+  .page { grid-template-columns:1fr; }
+  .visual { min-height:300px; padding:25px 7%; }
+  .visual-copy { margin-top:65px; }
+  .visual-copy h1 { font-size:66px; }
+  .visual-footer { margin-top:35px; }
+  .form-side { min-height:auto; padding:45px 7%; }
+  .back { margin-bottom:30px; }
 }
 
 @media(max-width:420px) {
-  .visual {min-height:270px;}
-  .visual-copy h1 {font-size:55px;}
-  .form-container h2 {font-size:49px;}
+  .visual { min-height:270px; }
+  .visual-copy h1 { font-size:55px; }
+  .form-container h2 { font-size:49px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -374,35 +336,30 @@ button,input {
 </head>
 
 <body>
-
 <div class="page">
 
 <section class="visual">
+  <a href="https://sites.google.com/view/dhunryld-puzon/home" class="logo">
+    STREET<span>LEGACY</span>
+    <small>BUILT FOR THE STREETS</small>
+  </a>
 
-<a href="index.html" class="logo">
-STREET<span>LEGACY</span>
-<small>BUILT FOR THE STREETS</small>
-</a>
+  <div class="visual-copy">
+    <div class="label">WELCOME TO THE CULTURE</div>
+    <h1>YOUR STORY.<br><span>YOUR LEGACY.</span></h1>
+    <p>ICONIC MACHINES. UNFORGETTABLE MOMENTS.<br>
+    ONE AUTOMOTIVE CULTURE.</p>
+  </div>
 
-<div class="visual-copy">
-<div class="label">WELCOME TO THE CULTURE</div>
-<h1>YOUR STORY.<br><span>YOUR LEGACY.</span></h1>
-<p>ICONIC MACHINES. UNFORGETTABLE MOMENTS.
-ONE AUTOMOTIVE CULTURE.</p>
-</div>
-
-<div class="visual-footer">STREET LEGACY — EST. 2026</div>
-
+  <div class="visual-footer">STREET LEGACY — EST. 2026</div>
 </section>
 
 <section class="form-side">
-
 <div class="form-container">
 
-<a href="index.html" class="back">← BACK TO HOME</a>
+<a href="https://sites.google.com/view/dhunryld-puzon/home" class="back">← BACK TO HOME</a>
 
 <div class="form-label" id="formLabel">JOIN THE LEGACY</div>
-
 <h2 id="formTitle">CREATE YOUR<br><span>ACCOUNT.</span></h2>
 
 <p class="intro" id="formIntro">
@@ -410,72 +367,57 @@ Become part of the culture. Your journey starts here.
 </p>
 
 <form id="signupForm">
+  <div class="field" id="nameField">
+    <label for="fullName">FULL NAME</label>
+    <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required>
+  </div>
 
-<div class="field" id="nameField">
-<label for="fullName">FULL NAME</label>
-<input type="text" id="fullName"
-placeholder="Enter your full name"
-autocomplete="name" required>
-</div>
+  <div class="field">
+    <label for="email">EMAIL ADDRESS</label>
+    <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+  </div>
 
-<div class="field">
-<label for="email">EMAIL ADDRESS</label>
-<input type="email" id="email"
-placeholder="Enter your email"
-autocomplete="email" required>
-</div>
+  <div class="field">
+    <label for="password">PASSWORD</label>
+    <div class="password-wrap">
+      <input type="password" id="password" placeholder="Enter your password" autocomplete="new-password" minlength="6" required>
+      <button type="button" class="show-password" data-target="password">SHOW</button>
+    </div>
+  </div>
 
-<div class="field">
-<label for="password">PASSWORD</label>
-<div class="password-wrap">
-<input type="password" id="password"
-placeholder="Create a password"
-autocomplete="new-password"
-minlength="6" required>
-<button type="button" class="show-password"
-data-target="password">SHOW</button>
-</div>
-</div>
+  <div class="field" id="confirmField">
+    <label for="confirmPassword">CONFIRM PASSWORD</label>
+    <div class="password-wrap">
+      <input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
+      <button type="button" class="show-password" data-target="confirmPassword">SHOW</button>
+    </div>
+  </div>
 
-<div class="field" id="confirmField">
-<label for="confirmPassword">CONFIRM PASSWORD</label>
-<div class="password-wrap">
-<input type="password" id="confirmPassword"
-placeholder="Confirm your password"
-autocomplete="new-password" required>
-<button type="button" class="show-password"
-data-target="confirmPassword">SHOW</button>
-</div>
-</div>
-
-<button type="submit" class="submit-btn" id="submitBtn">
-CREATE ACCOUNT ↗
-</button>
-
+  <button type="submit" class="submit-btn" id="submitBtn">CREATE ACCOUNT ↗</button>
 </form>
 
 <div class="divider">OR CONTINUE WITH</div>
 
 <button type="button" class="google-btn" id="googleBtn">
-<svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
-<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.98 46.98 31.9 46.98 24.55z"/>
-<path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
-<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-</svg>
-CONTINUE WITH GOOGLE
+  <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.98 46.98 31.9 46.98 24.55z"/>
+    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+  </svg>
+  CONTINUE WITH GOOGLE
 </button>
 
 <div class="login-text">
-<span id="switchText">Already have an account?</span>
-<button type="button" id="switchMode">SIGN IN</button>
+  <span id="switchText">Already have an account?</span>
+  <button type="button" id="switchMode">SIGN IN</button>
 </div>
 
 <div class="message" id="message" role="status" aria-live="polite"></div>
 
 <div class="legal">
-By continuing, you agree to use Street Legacy respectfully.
-<br>© 2026 STREET LEGACY.
+  By continuing, you agree to use Street Legacy respectfully.
+  <br>© 2026 STREET LEGACY.
 </div>
 
 </div>
@@ -483,6 +425,5 @@ By continuing, you agree to use Street Legacy respectfully.
 </div>
 
 <script type="module" src="./script.js"></script>
-
 </body>
 </html>
